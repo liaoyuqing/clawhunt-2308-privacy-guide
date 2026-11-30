@@ -15,6 +15,7 @@
 | `sample/app.json` | 与对照表对拍的示例 `app.json` 隐私配置（`pages` / `requiredPrivateInfos` / `permission`） |
 | `tools/check_privacy.py` | 文本自查脚本，各 AC 独立子命令，输出机器可读证据 |
 | `tools/negative_control.py` | 反向对照：向副本注入真实违规，证明自查会变红 |
+| `tools/run_evidence.py` | 一次性重跑三项检查并把原始输出写成 UTF-8 证据日志（不含本机路径） |
 | `tests/test_privacy_checks.py` | pytest：基线用例 + 每条规则的反向用例，共 27 条 |
 | `docs/checks/` | 全部机读证据日志（字段：AC编号｜状态项｜期望值｜实测值｜证据文件） |
 
@@ -39,6 +40,9 @@ python tools/negative_control.py
 
 # 4) 单元测试
 python -m pytest -q
+
+# 5) 一次性重生成 docs/checks 下三份原始日志（UTF-8，无本机路径）
+python tools/run_evidence.py
 ```
 
 预期输出与实测一致：`--all` 输出 5 份报告、全部 `RESULT: PASS`，退出码 0；`negative_control.py` 12 条注入全部检出，退出码 0；`pytest -q` 输出 `27 passed`，退出码 0。原始日志见 `docs/checks/check-all.log`、`docs/checks/negative-control.log`、`docs/checks/pytest.log`。
