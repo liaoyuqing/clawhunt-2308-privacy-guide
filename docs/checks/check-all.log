@@ -1,6 +1,5 @@
 # AC1 自查报告
-# 生成时间: 2026-11-30T21:51:29+08:00
-# 命令: python tools/check_privacy.py --mapping
+# 命令: python tools/check_privacy.py --mapping（结果可复现，重跑字节一致）
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
 # 明细: 接口集合: getPhoneNumber, chooseMedia, chooseImage, scanCode, getLocation, chooseLocation, getUserProfile
 # 明细: 行数: 7
@@ -27,8 +26,7 @@ AC1-09｜每行给出替代方案或拒绝后行为｜覆盖 100%｜覆盖 7/7�
 AC1｜SUMMARY｜全部通过｜9 项通过 / 0 项失败｜docs/checks/ac1-mapping.txt
 RESULT: PASS
 # AC2 自查报告
-# 生成时间: 2026-11-30T21:51:30+08:00
-# 命令: python tools/check_privacy.py --sections
+# 命令: python tools/check_privacy.py --sections（结果可复现，重跑字节一致）
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
 # 明细: 二级标题: 目录 / 一、个人信息收集清单 / 二、存储地点与期限 / 三、境外传输与第三方共享声明 / 四、用户权利 / 五、未成年人条款 / 六、版本号与生效日期 / 附录 A：需客户法务确认的问题（定稿发布前删除）
 # 明细: 缺失章节: 无
@@ -50,8 +48,7 @@ AC2-07｜目录与章节顺序一致｜一致｜目录 6 行, 一致: True｜doc
 AC2｜SUMMARY｜全部通过｜7 项通过 / 0 项失败｜docs/checks/ac2-sections.txt
 RESULT: PASS
 # AC3 自查报告
-# 生成时间: 2026-11-30T21:51:30+08:00
-# 命令: python tools/check_privacy.py --scan
+# 命令: python tools/check_privacy.py --scan（结果可复现，重跑字节一致）
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
 # 明细: guide 命中: 0
 # 明细: form 命中: 0
@@ -79,8 +76,7 @@ AC3-14｜四份交付文档禁词全量扫描｜0 命中｜0 处｜docs/checks/a
 AC3｜SUMMARY｜全部通过｜14 项通过 / 0 项失败｜docs/checks/ac3-scan.txt
 RESULT: PASS
 # AC4 自查报告
-# 生成时间: 2026-11-30T21:51:30+08:00
-# 命令: python tools/check_privacy.py --questions
+# 命令: python tools/check_privacy.py --questions（结果可复现，重跑字节一致）
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
 # 明细: 条目: LQ-01, LQ-02, LQ-03, LQ-04, LQ-05, LQ-06, LQ-07, LQ-08, LQ-09, LQ-10
 # 明细: 编号连续: True
@@ -100,8 +96,7 @@ AC4-06｜编号 LQ- 前缀且连续｜LQ-01..LQ-10｜连续: True｜docs/checks/
 AC4｜SUMMARY｜全部通过｜6 项通过 / 0 项失败｜docs/checks/ac4-questions.txt
 RESULT: PASS
 # AC2 自查报告
-# 生成时间: 2026-11-30T21:51:30+08:00
-# 命令: python tools/check_privacy.py --consistency
+# 命令: python tools/check_privacy.py --consistency（结果可复现，重跑字节一致）
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
 # 明细: 七类信息缺失: guide=无 form=无
 # 明细: 期限口径缺失: guide=无 form=无
@@ -120,7 +115,6 @@ AC2-12｜未定服务商标「待客户法务确认」｜两文本均出现｜gu
 AC2｜SUMMARY｜全部通过｜5 项通过 / 0 项失败｜docs/checks/ac2-consistency.txt
 RESULT: PASS
 # 四条验收标准自查汇总（由 python tools/check_privacy.py --all 生成）
-# 生成时间: 2026-11-30T21:51:30+08:00
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
 
 AC1-01｜隐私接口数量｜>=6｜7｜docs/checks/ac1-mapping.txt

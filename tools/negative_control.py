@@ -10,7 +10,6 @@
 """
 from __future__ import annotations
 
-import datetime as _dt
 import shutil
 import sys
 import tempfile
@@ -101,11 +100,9 @@ def main() -> int:
                          "docs/checks/reverse-control.txt",
                          caught))
 
-    now = _dt.datetime.now().astimezone().isoformat(timespec="seconds")
     lines = [
         "# 反向对照报告（故意注入违规，验证自查会变红）",
-        "# 生成时间: %s" % now,
-        "# 命令: python tools/negative_control.py",
+        "# 命令: python tools/negative_control.py（结果可复现，重跑字节一致）",
         "# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件",
         "# 基线未注入时失败项: %s" % (base_fail or "无"),
         "",

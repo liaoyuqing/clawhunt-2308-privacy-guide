@@ -1,5 +1,4 @@
 # 四条验收标准自查汇总（由 python tools/check_privacy.py --all 生成）
-# 生成时间: 2026-11-30T21:51:30+08:00
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
 
 AC1-01｜隐私接口数量｜>=6｜7｜docs/checks/ac1-mapping.txt

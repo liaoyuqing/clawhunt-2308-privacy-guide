@@ -13,7 +13,6 @@ docs/checks/<name>.txt，并在标准输出打印同样的内容。
 from __future__ import annotations
 
 import argparse
-import datetime as _dt
 import json
 import re
 import sys
@@ -418,11 +417,9 @@ def check_consistency() -> tuple[list[tuple[str, str, str, bool]], list[str]]:
 def render(ac: str, checks, detail, name: str) -> int:
     CHECKS.mkdir(parents=True, exist_ok=True)
     out = CHECKS / (name + ".txt")
-    now = _dt.datetime.now().astimezone().isoformat(timespec="seconds")
     lines = [
         "# %s 自查报告" % ac,
-        "# 生成时间: %s" % now,
-        "# 命令: python tools/check_privacy.py --%s" % name.split("-", 1)[1],
+        "# 命令: python tools/check_privacy.py --%s（结果可复现，重跑字节一致）" % name.split("-", 1)[1],
         "# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件",
     ]
     lines += ["# 明细: " + d for d in detail]
@@ -470,10 +467,8 @@ def main(argv: list[str]) -> int:
             merged.append(FIELD_SEP.join([cid, item, expect, actual, "docs/checks/%s.txt" % name]))
     if args.all:
         summary = CHECKS / "ac-summary.txt"
-        now = _dt.datetime.now().astimezone().isoformat(timespec="seconds")
         head = [
             "# 四条验收标准自查汇总（由 python tools/check_privacy.py --all 生成）",
-            "# 生成时间: %s" % now,
             "# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件",
             "",
         ]
