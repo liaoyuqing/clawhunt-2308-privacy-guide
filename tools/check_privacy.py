@@ -252,7 +252,7 @@ PATTERNS = {
     "模糊共享表述": re.compile(r"(可能|或将|视情况)[^。\n]{0,12}(共享|提供|披露)[^。\n]{0,12}第三方"),
 }
 CONTACT = "通过小程序内转人工联系我们"
-PLACEHOLDER_CLIENT = "[客户名称]"
+CLIENT_TOKEN = "[客户名称]"
 FUZZY_BAD = re.compile(r"我们(?:可能|或将|视情况)[^。\n]{0,20}?(?:共享|提供|披露|告知)[^。\n]{0,12}?(?:第三方|其他方)")
 
 
@@ -278,7 +278,7 @@ def check_scan() -> tuple[list[tuple[str, str, str, bool]], list[str]]:
     form = read("form")
     client_real = re.findall(r"[\u4e00-\u9fa5]{2,}有限公司|[\u4e00-\u9fa5]{2,}集团", guide + form)
     detail.append("疑似真实主体名称: %s" % (client_real or "无"))
-    detail.append("客户名示意位出现次数: guide=%d form=%d" % (guide.count(PLACEHOLDER_CLIENT), form.count(PLACEHOLDER_CLIENT)))
+    detail.append("客户名示意位出现次数: guide=%d form=%d" % (guide.count(CLIENT_TOKEN), form.count(CLIENT_TOKEN)))
     contact_ok = guide.count(CONTACT) >= 1 and form.count(CONTACT) >= 1
     detail.append("统一联系渠道命中: guide=%d form=%d" % (guide.count(CONTACT), form.count(CONTACT)))
     fuzzy = FUZZY_BAD.findall(guide + form)
@@ -301,7 +301,7 @@ def check_scan() -> tuple[list[tuple[str, str, str, bool]], list[str]]:
         ("AC3-07", "邮箱命中（wechat-form.md）", "0", str(len(PATTERNS["邮箱"].findall(form))), not PATTERNS["邮箱"].search(form)),
         ("AC3-08", "门牌命中（wechat-form.md）", "0", str(len(PATTERNS["门牌"].findall(form))), not PATTERNS["门牌"].search(form)),
         ("AC3-09", "真实主体名称命中", "0", str(len(client_real)), not client_real),
-        ("AC3-10", "客户名称示意位", ">=1 处", "guide=%d" % guide.count(PLACEHOLDER_CLIENT), guide.count(PLACEHOLDER_CLIENT) >= 1),
+        ("AC3-10", "客户名称示意位", ">=1 处", "guide=%d" % guide.count(CLIENT_TOKEN), guide.count(CLIENT_TOKEN) >= 1),
         ("AC3-11", "统一联系渠道", "两文件各 >=1 处", "guide=%d form=%d" % (guide.count(CONTACT), form.count(CONTACT)), contact_ok),
         ("AC3-12", "模糊共享表述命中", "0", str(len(PATTERNS["模糊共享表述"].findall(guide + form))), not PATTERNS["模糊共享表述"].search(guide + form)),
         ("AC3-13", "「可能共享给第三方」句式命中", "0", str(len(fuzzy)), not fuzzy),
