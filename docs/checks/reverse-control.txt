@@ -1,0 +1,21 @@
+# 反向对照报告（故意注入违规，验证自查会变红）
+# 生成时间: 2026-11-30T21:39:48+08:00
+# 命令: python tools/negative_control.py
+# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
+# 基线未注入时失败项: 无
+
+AC1-02｜反向对照：删除必需接口 scanCode｜注入后 AC1-02 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC1-03｜反向对照：页面路径缺 /index｜注入后 AC1-03 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC1-07｜反向对照：表格加接口但 app.json 未声明｜注入后 AC1-07 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC2-01｜反向对照：删掉未成年人章节标题｜注入后 AC2-01 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC2-05｜反向对照：存储期限改成模糊表述｜注入后 AC2-05 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC3-01｜反向对照：注入 11 位手机号｜注入后 AC3-01 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC3-03｜反向对照：注入邮箱地址｜注入后 AC3-03 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC3-04｜反向对照：注入门牌地址｜注入后 AC3-04 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC3-12｜反向对照：注入模糊共享句｜注入后 AC3-12 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC4-01｜反向对照：砍到 6 条问题｜注入后 AC4-01 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC4-03｜反向对照：章节标注越界｜注入后 AC4-03 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+AC4-05｜反向对照：删掉默认处理建议｜注入后 AC4-05 必须为 FAIL｜FAIL｜docs/checks/reverse-control.txt
+
+ALL｜SUMMARY｜全部注入均被检出｜12 项检出 / 0 项漏检｜docs/checks/reverse-control.txt
+RESULT: PASS

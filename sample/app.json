@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/auth/login/index",
+    "pages/member/profile/index",
+    "pages/member/mine/index",
+    "pages/space/photo/index",
+    "pages/media/upload/index",
+    "pages/staff/checkin/index",
+    "pages/map/resource/index",
+    "pages/map/picker/index",
+    "pages/privacy/guide/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "会员空间平台",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  },
+  "__usePrivacyCheck__": true,
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于资源地图定位与就近空间推荐，仅在你主动打开资源地图时获取"
+    }
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

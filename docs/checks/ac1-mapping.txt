@@ -1,0 +1,28 @@
+# AC1 自查报告
+# 生成时间: 2026-11-30T21:39:48+08:00
+# 命令: python tools/check_privacy.py --mapping
+# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
+# 明细: 接口集合: getPhoneNumber, chooseMedia, chooseImage, scanCode, getLocation, chooseLocation, getUserProfile
+# 明细: 行数: 7
+# 明细: 必需接口缺失: 无
+# 明细: 路径不合规: 无
+# 明细: 用途少于 8 字: 无
+# 明细: 必需性取值异常: 无
+# 明细: app.json 未注册页面: 无
+# 明细: 表格用了但 app.json 未声明: 无
+# 明细: app.json 声明但表格未列: 无
+# 明细: getPhoneNumber 行含未登录/绑定说明: True
+# 明细: 缺替代方案/拒绝后行为的行: 无
+
+AC1-01｜隐私接口数量｜>=6｜7｜docs/checks/ac1-mapping.txt
+AC1-02｜六个必需接口齐全｜缺失 0 个｜缺失 0 个｜docs/checks/ac1-mapping.txt
+AC1-03｜调用页面路径格式｜全部匹配 pages/*/*/index｜不合规 0 行｜docs/checks/ac1-mapping.txt
+AC1-04｜用途列非空且>=8字｜异常 0 行｜异常 0 行｜docs/checks/ac1-mapping.txt
+AC1-05｜必需性枚举｜全部属于 {必需,可选}｜异常 0 行｜docs/checks/ac1-mapping.txt
+AC1-06｜页面在 app.json 注册｜差集为空｜未注册 0 个｜docs/checks/ac1-mapping.txt
+AC1-07｜接口与 app.json 隐私配置对拍｜双向差集为空｜缺声明 0, 多余 0｜docs/checks/ac1-mapping.txt
+AC1-08｜getPhoneNumber 说明未登录可触发与绑定流程｜两项均出现｜未登录/绑定: True｜docs/checks/ac1-mapping.txt
+AC1-09｜每行给出替代方案或拒绝后行为｜覆盖 100%｜覆盖 7/7｜docs/checks/ac1-mapping.txt
+
+AC1｜SUMMARY｜全部通过｜9 项通过 / 0 项失败｜docs/checks/ac1-mapping.txt
+RESULT: PASS

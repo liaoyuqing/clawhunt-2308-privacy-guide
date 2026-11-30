@@ -1,0 +1,20 @@
+# AC2 自查报告
+# 生成时间: 2026-11-30T21:39:48+08:00
+# 命令: python tools/check_privacy.py --consistency
+# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
+# 明细: 七类信息缺失: guide=无 form=无
+# 明细: 期限口径缺失: guide=无 form=无
+# 明细: 统一联系渠道: guide=2 form=4
+# 明细: 版本号: guide=v1.0 form=v1.0 一致=True
+# 明细: 生效日期: guide=2026-12-01 form=2026-12-01 一致=True
+# 明细: 后台栏目缺失: 无
+# 明细: 未定向供应商标注「待客户法务确认」: guide=True form=True
+
+AC2-08｜两文本均覆盖七类信息｜7/7 类｜guide 缺 0, form 缺 0｜docs/checks/ac2-consistency.txt
+AC2-09｜两文本存储期限口径一致｜5 项口径均出现｜guide 缺 0, form 缺 0｜docs/checks/ac2-consistency.txt
+AC2-10｜后台分段稿覆盖平台必填栏目｜7/7 栏｜缺 0 栏｜docs/checks/ac2-consistency.txt
+AC2-11｜版本号与生效日期两处一致｜完全一致｜版本 True / 日期 True｜docs/checks/ac2-consistency.txt
+AC2-12｜未定服务商标「待客户法务确认」｜两文本均出现｜guide/form: True｜docs/checks/ac2-consistency.txt
+
+AC2｜SUMMARY｜全部通过｜5 项通过 / 0 项失败｜docs/checks/ac2-consistency.txt
+RESULT: PASS

@@ -1,0 +1,29 @@
+# AC3 自查报告
+# 生成时间: 2026-11-30T21:39:48+08:00
+# 命令: python tools/check_privacy.py --scan
+# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
+# 明细: guide 命中: 0
+# 明细: form 命中: 0
+# 明细: 疑似真实主体名称: 无
+# 明细: 客户名示意位出现次数: guide=1 form=0
+# 明细: 统一联系渠道命中: guide=2 form=4
+# 明细: 模糊共享句: 无
+# 明细: 四份文档全量禁词扫描: 0 命中
+
+AC3-01｜手机号命中（guide.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-02｜座机命中（guide.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-03｜邮箱命中（guide.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-04｜门牌命中（guide.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-05｜手机号命中（wechat-form.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-06｜座机命中（wechat-form.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-07｜邮箱命中（wechat-form.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-08｜门牌命中（wechat-form.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-09｜真实主体名称命中｜0｜0｜docs/checks/ac3-scan.txt
+AC3-10｜客户名称示意位｜>=1 处｜guide=1｜docs/checks/ac3-scan.txt
+AC3-11｜统一联系渠道｜两文件各 >=1 处｜guide=2 form=4｜docs/checks/ac3-scan.txt
+AC3-12｜模糊共享表述命中｜0｜0｜docs/checks/ac3-scan.txt
+AC3-13｜「可能共享给第三方」句式命中｜0｜0｜docs/checks/ac3-scan.txt
+AC3-14｜四份交付文档禁词全量扫描｜0 命中｜0 处｜docs/checks/ac3-scan.txt
+
+AC3｜SUMMARY｜全部通过｜14 项通过 / 0 项失败｜docs/checks/ac3-scan.txt
+RESULT: PASS

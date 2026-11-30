@@ -1,0 +1,21 @@
+# AC4 自查报告
+# 生成时间: 2026-11-30T21:39:48+08:00
+# 命令: python tools/check_privacy.py --questions
+# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
+# 明细: 条目: LQ-01, LQ-02, LQ-03, LQ-04, LQ-05, LQ-06, LQ-07, LQ-08, LQ-09, LQ-10
+# 明细: 编号连续: True
+# 明细: 问句: True
+# 明细: 章节标注异常: 无
+# 明细: 高风险条目数: 3
+# 明细: 缺默认建议: 无
+# 明细: guide 附录条目数: 10
+
+AC4-01｜问题条数｜>=8｜10｜docs/checks/ac4-questions.txt
+AC4-02｜每条为可判定问句｜100%｜True｜docs/checks/ac4-questions.txt
+AC4-03｜每条标注所属章节｜全部在白名单｜异常 0 条｜docs/checks/ac4-questions.txt
+AC4-04｜高风险条目（第三方共享/存储期限/境外传输）｜>=3｜3｜docs/checks/ac4-questions.txt
+AC4-05｜每条给默认处理建议｜全部有且>=10字｜缺失 0 条｜docs/checks/ac4-questions.txt
+AC4-06｜编号 LQ- 前缀且连续｜LQ-01..LQ-10｜连续: True｜docs/checks/ac4-questions.txt
+
+AC4｜SUMMARY｜全部通过｜6 项通过 / 0 项失败｜docs/checks/ac4-questions.txt
+RESULT: PASS

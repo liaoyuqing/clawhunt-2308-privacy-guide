@@ -1,0 +1,47 @@
+# 四条验收标准自查汇总（由 python tools/check_privacy.py --all 生成）
+# 生成时间: 2026-11-30T21:39:48+08:00
+# 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
+
+AC1-01｜隐私接口数量｜>=6｜7｜docs/checks/ac1-mapping.txt
+AC1-02｜六个必需接口齐全｜缺失 0 个｜缺失 0 个｜docs/checks/ac1-mapping.txt
+AC1-03｜调用页面路径格式｜全部匹配 pages/*/*/index｜不合规 0 行｜docs/checks/ac1-mapping.txt
+AC1-04｜用途列非空且>=8字｜异常 0 行｜异常 0 行｜docs/checks/ac1-mapping.txt
+AC1-05｜必需性枚举｜全部属于 {必需,可选}｜异常 0 行｜docs/checks/ac1-mapping.txt
+AC1-06｜页面在 app.json 注册｜差集为空｜未注册 0 个｜docs/checks/ac1-mapping.txt
+AC1-07｜接口与 app.json 隐私配置对拍｜双向差集为空｜缺声明 0, 多余 0｜docs/checks/ac1-mapping.txt
+AC1-08｜getPhoneNumber 说明未登录可触发与绑定流程｜两项均出现｜未登录/绑定: True｜docs/checks/ac1-mapping.txt
+AC1-09｜每行给出替代方案或拒绝后行为｜覆盖 100%｜覆盖 7/7｜docs/checks/ac1-mapping.txt
+AC2-01｜六个章节齐备｜6/6｜6/6｜docs/checks/ac2-sections.txt
+AC2-02｜每章正文>=120字｜全部达标｜最短 197 字｜docs/checks/ac2-sections.txt
+AC2-03｜收集清单为表格且 7 行｜7 行｜7 行｜docs/checks/ac2-sections.txt
+AC2-04｜清单含位置与摄像头｜各 >=1 行｜摄像头 True / 位置 True｜docs/checks/ac2-sections.txt
+AC2-05｜存储期限给具体天数/工作日｜7/7 行｜7/7 行｜docs/checks/ac2-sections.txt
+AC2-06｜版本号与生效日期为明确示意位｜含 vX.Y、YYYY-MM-DD 与示意标记｜命中: True｜docs/checks/ac2-sections.txt
+AC2-07｜目录与章节顺序一致｜一致｜目录 6 行, 一致: True｜docs/checks/ac2-sections.txt
+AC3-01｜手机号命中（guide.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-02｜座机命中（guide.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-03｜邮箱命中（guide.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-04｜门牌命中（guide.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-05｜手机号命中（wechat-form.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-06｜座机命中（wechat-form.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-07｜邮箱命中（wechat-form.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-08｜门牌命中（wechat-form.md）｜0｜0｜docs/checks/ac3-scan.txt
+AC3-09｜真实主体名称命中｜0｜0｜docs/checks/ac3-scan.txt
+AC3-10｜客户名称示意位｜>=1 处｜guide=1｜docs/checks/ac3-scan.txt
+AC3-11｜统一联系渠道｜两文件各 >=1 处｜guide=2 form=4｜docs/checks/ac3-scan.txt
+AC3-12｜模糊共享表述命中｜0｜0｜docs/checks/ac3-scan.txt
+AC3-13｜「可能共享给第三方」句式命中｜0｜0｜docs/checks/ac3-scan.txt
+AC3-14｜四份交付文档禁词全量扫描｜0 命中｜0 处｜docs/checks/ac3-scan.txt
+AC4-01｜问题条数｜>=8｜10｜docs/checks/ac4-questions.txt
+AC4-02｜每条为可判定问句｜100%｜True｜docs/checks/ac4-questions.txt
+AC4-03｜每条标注所属章节｜全部在白名单｜异常 0 条｜docs/checks/ac4-questions.txt
+AC4-04｜高风险条目（第三方共享/存储期限/境外传输）｜>=3｜3｜docs/checks/ac4-questions.txt
+AC4-05｜每条给默认处理建议｜全部有且>=10字｜缺失 0 条｜docs/checks/ac4-questions.txt
+AC4-06｜编号 LQ- 前缀且连续｜LQ-01..LQ-10｜连续: True｜docs/checks/ac4-questions.txt
+AC2-08｜两文本均覆盖七类信息｜7/7 类｜guide 缺 0, form 缺 0｜docs/checks/ac2-consistency.txt
+AC2-09｜两文本存储期限口径一致｜5 项口径均出现｜guide 缺 0, form 缺 0｜docs/checks/ac2-consistency.txt
+AC2-10｜后台分段稿覆盖平台必填栏目｜7/7 栏｜缺 0 栏｜docs/checks/ac2-consistency.txt
+AC2-11｜版本号与生效日期两处一致｜完全一致｜版本 True / 日期 True｜docs/checks/ac2-consistency.txt
+AC2-12｜未定服务商标「待客户法务确认」｜两文本均出现｜guide/form: True｜docs/checks/ac2-consistency.txt
+
+RESULT: PASS
