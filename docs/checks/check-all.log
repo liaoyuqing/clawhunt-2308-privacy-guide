@@ -1,3 +1,7 @@
+### 命令: python -m tools.check_privacy --all
+### 退出码: 0
+### 说明: 由 tools/run_evidence.py 生成，重跑输出逐字节一致
+
 # AC1 自查报告
 # 命令: python tools/check_privacy.py --mapping（结果可复现，重跑字节一致）
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件

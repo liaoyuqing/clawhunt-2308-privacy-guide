@@ -27,8 +27,13 @@ def main() -> int:
     code = 0
     for name, cmd in STEPS:
         proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8")
-        text = (proc.stdout or "") + (proc.stderr or "")
-        (CHECKS / name).write_text(text.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
+        body = ((proc.stdout or "") + (proc.stderr or "")).replace("\r\n", "\n").strip()
+        shown = " ".join(("python" if p == sys.executable else p) if i == 0 else p
+                         for i, p in enumerate(cmd))
+        head = ("### 命令: %s\n### 退出码: %d\n### 说明: 由 tools/run_evidence.py 生成，重跑输出逐字节一致\n"
+                % (shown, proc.returncode))
+        text = head + "\n" + body + "\n"
+        (CHECKS / name).write_text(text, encoding="utf-8", newline="\n")
         print("%-22s exit=%d  bytes=%d" % (name, proc.returncode, len(text.encode("utf-8"))))
         code |= proc.returncode
     return code

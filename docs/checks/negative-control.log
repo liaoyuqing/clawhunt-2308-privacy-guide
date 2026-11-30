@@ -1,3 +1,7 @@
+### 命令: python -m tools.negative_control
+### 退出码: 0
+### 说明: 由 tools/run_evidence.py 生成，重跑输出逐字节一致
+
 # 反向对照报告（故意注入违规，验证自查会变红）
 # 命令: python tools/negative_control.py（结果可复现，重跑字节一致）
 # 字段: AC编号｜状态项｜期望值｜实测值｜证据文件
